@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pixel Button Remapper</string>
+    <string name="tile_label">Button Remap</string>
+    <string name="accessibility_service_description">Intercepts hardware button presses (Volume Up, Volume Down, Power) to launch your custom shortcuts and suppress the system volume overlay when triggering remapped combinations. Does not read screen content or personal text.</string>
+</resources>
