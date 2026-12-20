@@ -44,6 +44,14 @@ JAVA_HOME=/Users/sacin/Library/Java/JavaVirtualMachines/jbr-21.0.11/Contents/Hom
 ~/Library/Android/sdk/platform-tools/adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
+## GitHub Actions Release Builds
+
+This repository includes [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml) to test and build signed release APKs directly on GitHub:
+
+- **Every push to `main`** uploads a signed `app-release.apk` under **Actions → Build Release APK → Artifacts**.
+- **Every `v*` tag push** (e.g. `v1.0.0`) or manual **Run workflow** with a release tag publishes the signed APK directly on the **GitHub Releases** page so you can download it straight onto your Pixel.
+- *(Optional for consistent update signing)* Add repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` under **Settings → Secrets and variables → Actions**; otherwise the workflow generates a signing key automatically for each build.
+
 After installing on your Pixel:
 1. Open **Pixel Button Remapper**.
 2. Tap **Enable Accessibility Service** → toggle **Pixel Button Remapper** ON. *(On Android 13–16 sideloaded APKs, if the toggle says "Restricted setting", open **App Info → ⋮ (top right) → Allow restricted settings** once, then enable the Accessibility Service.)*
