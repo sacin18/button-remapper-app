@@ -282,18 +282,19 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        addPresetChip("Vol+ & Vol− Tap → Google Pay") {
-            val (pkg, label) = MappingRepository.detectGooglePayPackage(packageManager)
-            MappingRepository.upsertMapping(
-                this,
-                ButtonMapping(
-                    trigger = TriggerSpec(ButtonCombination.VOLUME_UP_DOWN, GestureOperation.TAP),
-                    action = ShortcutAction(ActionType.LAUNCH_APP, pkg, label),
-                    enabled = true
+        addPresetChip("Vol+ & Vol− Tap → Pick App") {
+            AppPickerDialog.show(this) { pkg, label ->
+                MappingRepository.upsertMapping(
+                    this,
+                    ButtonMapping(
+                        trigger = TriggerSpec(ButtonCombination.VOLUME_UP_DOWN, GestureOperation.TAP),
+                        action = ShortcutAction(ActionType.LAUNCH_APP, pkg, label),
+                        enabled = true
+                    )
                 )
-            )
-            Toast.makeText(this, "Mapped Vol+ & Vol− Tap → $label", Toast.LENGTH_SHORT).show()
-            renderDashboard()
+                Toast.makeText(this, "Mapped Vol+ & Vol− Tap → $label", Toast.LENGTH_SHORT).show()
+                renderDashboard()
+            }
         }
         addPresetChip("Vol+ Hold → Flashlight") {
             MappingRepository.upsertMapping(

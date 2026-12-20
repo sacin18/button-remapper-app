@@ -19,7 +19,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.pixel.buttonremapper.R
-import com.pixel.buttonremapper.data.MappingRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -184,7 +183,6 @@ object AppPickerDialog {
         val pm = context.packageManager
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val resolved = pm.queryIntentActivities(intent, 0)
-        val gpayPackages = MappingRepository.GOOGLE_PAY_CANDIDATES.map { it.first }.toSet()
 
         val seen = HashSet<String>()
         val items = mutableListOf<InstalledAppItem>()
@@ -196,10 +194,6 @@ object AppPickerDialog {
             items.add(InstalledAppItem(pkg, label, icon))
         }
 
-        // Pin Google Pay / Google Wallet first, then sort alphabetically.
-        return items.sortedWith(
-            compareByDescending<InstalledAppItem> { it.packageName in gpayPackages }
-                .thenBy { it.label.lowercase() }
-        )
+        return items.sortedBy { it.label.lowercase() }
     }
 }

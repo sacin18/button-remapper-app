@@ -14,7 +14,6 @@ import android.os.VibratorManager
 import android.provider.MediaStore
 import android.view.KeyEvent
 import android.widget.Toast
-import com.pixel.buttonremapper.data.MappingRepository
 import com.pixel.buttonremapper.model.ActionType
 import com.pixel.buttonremapper.model.HardwareButton
 import com.pixel.buttonremapper.model.RemapperSettings
@@ -110,16 +109,6 @@ class ActionExecutor(
         val pm = context.packageManager
         val intent = pm.getLaunchIntentForPackage(packageName)
         if (intent == null) {
-            // If user kept default GPay package and has another GPay variant installed, try fallback auto-detection
-            if (MappingRepository.GOOGLE_PAY_CANDIDATES.any { it.first == packageName }) {
-                for ((candidatePkg, _) in MappingRepository.GOOGLE_PAY_CANDIDATES) {
-                    val altIntent = pm.getLaunchIntentForPackage(candidatePkg)
-                    if (altIntent != null) {
-                        startAppIntent(altIntent)
-                        return
-                    }
-                }
-            }
             showToast("App not installed: ${label ?: packageName}")
             return
         }

@@ -3,15 +3,12 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Required on Android 11+ to list all launchable apps (such as Google Pay) in the App Picker -->
+    <!-- Standard query to list launchable apps in the user's App Picker -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <package android:name="com.google.android.apps.nbu.paisa.user" />
-        <package android:name="com.google.android.apps.walletnfcrel" />
-        <package android:name="com.google.android.apps.gmoney" />
     </queries>
 
     <application
@@ -29,19 +26,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
-
-        <!-- Enables stock Pixel "Press & hold power button -> Digital Assistant" to trigger Power • Hold -->
-        <activity
-            android:name=".ui.AssistTriggerActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:noHistory="true"
-            android:theme="@style/Theme.PixelButtonRemapper.Transparent">
-            <intent-filter>
-                <action android:name="android.intent.action.ASSIST" />
-                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 

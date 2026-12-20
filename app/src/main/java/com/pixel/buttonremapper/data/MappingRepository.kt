@@ -2,7 +2,6 @@ package com.pixel.buttonremapper.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
 import com.pixel.buttonremapper.model.ActionType
 import com.pixel.buttonremapper.model.ButtonCombination
 import com.pixel.buttonremapper.model.ButtonMapping
@@ -33,15 +32,6 @@ object MappingRepository {
     private const val KEY_CHORD_WINDOW_MS = "chord_window_ms"
     private const val KEY_MULTI_TAP_WINDOW_MS = "multi_tap_window_ms"
     private const val KEY_HOLD_DURATION_MS = "hold_duration_ms"
-
-    /**
-     * Known Google Pay / Google Wallet package names (GPay India, Global Wallet, legacy GPay).
-     */
-    val GOOGLE_PAY_CANDIDATES = listOf(
-        "com.google.android.apps.nbu.paisa.user" to "Google Pay",
-        "com.google.android.apps.walletnfcrel" to "Google Wallet",
-        "com.google.android.apps.gmoney" to "Google Pay"
-    )
 
     private val configListeners = CopyOnWriteArrayList<() -> Unit>()
     private val logListeners = CopyOnWriteArrayList<(List<String>) -> Unit>()
@@ -97,42 +87,21 @@ object MappingRepository {
         context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
     /**
-     * Seeds sensible starter mapping on first launch:
-     * Volume Up + Volume Down (Tap) -> Google Pay / Google Wallet (auto-detected if installed).
+     * Seeds a clean starter mapping on first launch so the user can test immediately or pick any app.
      */
     fun ensureDefaults(context: Context) {
         val sp = prefs(context)
         if (sp.getBoolean(KEY_INITIALIZED, false)) return
 
-        val (gpayPkg, gpayLabel) = detectGooglePayPackage(context.packageManager)
         val starter = listOf(
             ButtonMapping(
                 trigger = TriggerSpec(ButtonCombination.VOLUME_UP_DOWN, GestureOperation.TAP),
-                action = ShortcutAction(
-                    type = ActionType.LAUNCH_APP,
-                    packageName = gpayPkg,
-                    appLabel = gpayLabel
-                ),
+                action = ShortcutAction(type = ActionType.TOGGLE_FLASHLIGHT),
                 enabled = true
             )
         )
         saveMappings(context, starter)
         sp.edit().putBoolean(KEY_INITIALIZED, true).apply()
-    }
-
-    fun detectGooglePayPackage(pm: PackageManager): Pair<String, String> {
-        for ((pkg, fallbackLabel) in GOOGLE_PAY_CANDIDATES) {
-            val launchIntent = pm.getLaunchIntentForPackage(pkg)
-            if (launchIntent != null) {
-                val label = runCatching {
-                    val info = pm.getApplicationInfo(pkg, 0)
-                    pm.getApplicationLabel(info).toString()
-                }.getOrDefault(fallbackLabel)
-                return pkg to label
-            }
-        }
-        // Default to GPay India package name so the user can see and edit it immediately
-        return GOOGLE_PAY_CANDIDATES.first()
     }
 
     fun getMappings(context: Context): List<ButtonMapping> {

@@ -1,17 +1,13 @@
 package com.pixel.buttonremapper.ui
 
 import android.content.Context
-import android.content.Intent
 import android.graphics.Typeface
-import android.provider.Settings
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import com.pixel.buttonremapper.R
@@ -146,53 +142,6 @@ object SettingsDialog {
                 bottomMargin = context.dp(14)
             }
         )
-
-        val pixelAssistCard = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.bg_card)
-            setPadding(context.dp(12), context.dp(12), context.dp(12), context.dp(12))
-        }
-        val assistTitle = TextView(context).apply {
-            text = "Google Pixel Power-Hold Shortcut Setup"
-            setTextColor(ContextCompat.getColor(context, R.color.accent_blue))
-            setTypeface(typeface, Typeface.BOLD)
-            textSize = 13f
-        }
-        val assistDesc = TextView(context).apply {
-            text = "To trigger your 'Power • Hold' shortcut on stock Pixel without root, set Pixel Button Remapper as your Digital Assistant app, then enable Settings → System → Gestures → Press & hold power button → Digital Assistant."
-            setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
-            textSize = 12f
-        }
-        val assistBtn = Button(context).apply {
-            text = "Open Default Assistant Settings"
-            isAllCaps = false
-            setTextColor(ContextCompat.getColor(context, R.color.accent_blue))
-            setBackgroundResource(R.drawable.bg_button_secondary)
-            setOnClickListener {
-                runCatching {
-                    context.startActivity(Intent(Settings.ACTION_VOICE_INPUT_SETTINGS))
-                }.onFailure {
-                    Toast.makeText(
-                        context,
-                        "Open Settings → Apps → Default apps → Digital assistant app",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
-            }
-        }
-        pixelAssistCard.addView(assistTitle)
-        pixelAssistCard.addView(
-            assistDesc,
-            LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply {
-                topMargin = context.dp(4)
-                bottomMargin = context.dp(8)
-            }
-        )
-        pixelAssistCard.addView(assistBtn)
-        root.addView(pixelAssistCard)
 
         AlertDialog.Builder(context)
             .setTitle("Timing & Pixel Settings")

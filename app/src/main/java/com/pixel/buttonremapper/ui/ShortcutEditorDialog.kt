@@ -80,14 +80,11 @@ object ShortcutEditorDialog {
             val powerNote = TextView(context).apply {
                 text = when {
                     trigger.combination == ButtonCombination.POWER &&
-                        trigger.operation == GestureOperation.HOLD ->
-                        "Pixel Tip: On stock Pixel, set Settings → System → Gestures → Press & hold power button to Digital Assistant and choose Pixel Button Remapper as default assistant to run this Hold shortcut natively."
-                    trigger.combination == ButtonCombination.POWER &&
                         (trigger.operation == GestureOperation.DOUBLE_TAP ||
                             trigger.operation == GestureOperation.TRIPLE_TAP) ->
-                        "Pixel Tip: Stock Android restricts raw Power key interception. Enable 'Stock Pixel Power Multi-Tap Detector' in Settings to trigger this via rapid screen on/off presses."
+                        "Pixel Tip: Stock Android restricts raw Power key interception. Enable 'Stock Pixel Power Multi-Tap Detector' in Timing Settings to trigger this via rapid screen on/off presses."
                     else ->
-                        "Pixel Note: Stock unrooted Android intercepts raw Power key chords at OS level (Screenshot / Power Menu). This rule executes automatically on devices/ROMs that forward KEYCODE_POWER to Accessibility, and can be tested in the Live Simulator."
+                        "Pixel Note: Stock unrooted Android intercepts raw Power key chords at OS level. This rule executes on devices/ROMs that forward KEYCODE_POWER to Accessibility, and can be tested in the Live Simulator."
                 }
                 setTextColor(ContextCompat.getColor(context, R.color.accent_amber))
                 textSize = 12f
@@ -191,32 +188,9 @@ object ShortcutEditorDialog {
                 }
             }
         }
-        val gpayBtn = Button(context).apply {
-            text = "Google Pay"
-            isAllCaps = false
-            setTextColor(ContextCompat.getColor(context, R.color.accent_blue))
-            setBackgroundResource(R.drawable.bg_button_secondary)
-            setPadding(context.dp(12), context.dp(8), context.dp(12), context.dp(8))
-            setOnClickListener {
-                val (pkg, label) = MappingRepository.detectGooglePayPackage(context.packageManager)
-                selectedPackage = pkg
-                selectedAppLabel = label
-                refreshSelectedAppUi()
-            }
-        }
-
         appBtnRow.addView(
             pickAppBtn,
-            LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
-                marginEnd = context.dp(8)
-            }
-        )
-        appBtnRow.addView(
-            gpayBtn,
-            LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
+            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
         )
         appSection.addView(appBtnRow)
 
